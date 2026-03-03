@@ -1,5 +1,5 @@
 # Minimum required CMake version.
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10...4.2)
 # Project name and settings.
 project(idlib-game-engine-library CXX)
 message("building Idlib: Game Engine Library")
@@ -126,6 +126,14 @@ endif()
 download_and_unpack("https://icculus.org/physfs/downloads/physfs-3.0.0.tar.bz2"
                     "${PROJECT_SOURCE_DIR}/physfs-3.0.0.tar.bz2"
                     "${PROJECT_SOURCE_DIR}")
+# After extraction the upstream CMakeLists uses an ancient cmake_minimum_required
+# which errors with modern CMake (>=3.5).  Patch the file in-place before
+# the add_subdirectory invocation.
+if (EXISTS "${PROJECT_SOURCE_DIR}/physfs-3.0.0/CMakeLists.txt")
+    file(READ "${PROJECT_SOURCE_DIR}/physfs-3.0.0/CMakeLists.txt" _physfs_cmakelists)
+    string(REPLACE "cmake_minimum_required(VERSION 2.8.4)" "" _physfs_cmakelists "${_physfs_cmakelists}")
+    file(WRITE "${PROJECT_SOURCE_DIR}/physfs-3.0.0/CMakeLists.txt" "${_physfs_cmakelists}")
+endif()
 # Build static library.
 set(PHYSFS_BUILD_STATIC TRUE)
 # Do not build shared library.

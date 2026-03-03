@@ -1,5 +1,5 @@
 # Minimum required CMake version.
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10...4.2)
 # Project name and settings.
 project(idlib-game-engine-demo1 CXX)
 message("building Idlib: Game Engine Demo 1 Executable")

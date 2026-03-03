@@ -1,5 +1,9 @@
 # Minimum required CMake version.
-cmake_minimum_required(VERSION 3.6)
+cmake_minimum_required(VERSION 3.10...4.2)
+# enforce modern policies
+cmake_policy(SET CMP0072 NEW)
+cmake_policy(SET CMP0135 NEW)
+
 # Project name and settings.
 project(idlib-game-engine CXX)
 message("building Idlib: Game Engine")
